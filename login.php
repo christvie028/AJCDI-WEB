@@ -1,6 +1,7 @@
 <?php
 require_once 'auth.php';
 require_once 'smtp.php';
+require_once 'db.php';
 
 $error = $_GET['error'] ?? '';
 
@@ -23,6 +24,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') === 'otp') {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') !== 'otp') {
     $email = strtolower(trim($_POST['email'] ?? ''));
     $password = $_POST['password'] ?? '';
+
+    $persistentUser = null;
+    $persistentAccount = db()->prepare('SELECT full_name, email, password_hash, role, is_active FROM accounts WHERE email = ? LIMIT 1');
+    $persistentAccount->bind_param('s', $email);
+    $persistentAccount->execute();
+    $persistentResult = $persistentAccount->get_result();
+    $persistentUser = $persistentResult->fetch_assoc();
+
+    if ($persistentUser && (int) $persistentUser['is_active'] === 1 && password_verify($password, $persistentUser['password_hash'])) {
+        $_SESSION['user'] = [
+            'email' => $persistentUser['email'],
+            'name' => $persistentUser['full_name'],
+            'role' => $persistentUser['role'],
+            'initials' => strtoupper(substr($persistentUser['full_name'], 0, 2))
+        ];
+        header('Location: dashboard.php');
+        exit;
+    }
 
     if (isset($demoUsers[$email]) && hash_equals($demoUsers[$email]['password'], $password)) {
         $code = (string) random_int(100000, 999999);
@@ -99,8 +118,7 @@ $otpRequested = isset($_SESSION['otp']) && time() <= ($_SESSION['otp']['expires'
                     <div class="login-options"><label class="remember-label"><input type="checkbox" name="remember"><span>Se souvenir de moi</span></label><a href="#" onclick="alert('Contactez l’administration AJCDI pour réinitialiser votre mot de passe.') ; return false;">Mot de passe oublié ?</a></div>
                     <button class="signin-button" type="submit">Se connecter</button>
                     <div class="login-divider"><span>OU</span></div>
-                    <a class="payment-button" href="inscription.php">Soumettre une candidature</a>
-                    <div class="demo-box"><strong>Comptes de démonstration</strong><br>Admin: malolochristvie028@gmail.com / malolo2805<br>Agent: agent@ajcdi.org / 12345678<br>Membre: membre@ajcdi.org / 12345678</div>
+                    <a class="payment-button" href="inscription.php">Créer un compte ou soumettre une candidature</a>
                 <?php endif; ?>
             </form>
         </section>
