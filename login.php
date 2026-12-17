@@ -30,6 +30,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') !== 'otp') {
         $recipient = $config['otp_recipient'];
 
         try {
+            if ($config['username'] === '' || $config['app_password'] === '' || $recipient === '') {
+                $_SESSION['user'] = [
+                    'email' => $email,
+                    'name' => $demoUsers[$email]['name'],
+                    'role' => $demoUsers[$email]['role'],
+                    'initials' => $demoUsers[$email]['initials']
+                ];
+                header('Location: dashboard.php');
+                exit;
+            }
+
             sendOtpEmail($recipient, $code);
             $_SESSION['otp'] = ['hash' => hash('sha256', $code), 'expires' => time() + 600];
             $_SESSION['pending_user'] = [
@@ -89,7 +100,7 @@ $otpRequested = isset($_SESSION['otp']) && time() <= ($_SESSION['otp']['expires'
                     <button class="signin-button" type="submit">Se connecter</button>
                     <div class="login-divider"><span>OU</span></div>
                     <a class="payment-button" href="inscription.php">Soumettre une candidature</a>
-                    <div class="demo-box"><strong>Comptes de démonstration</strong><br>Admin: admin@ajcdi.org / 12345678<br>Agent: agent@ajcdi.org / 12345678<br>Membre: membre@ajcdi.org / 12345678</div>
+                    <div class="demo-box"><strong>Comptes de démonstration</strong><br>Admin principal: admin@ajcdi.org / 12345678<br>Admin étudiant: student96@ifakisangani.ac.ug / 12345678<br>Agent: agent@ajcdi.org / 12345678</div>
                 <?php endif; ?>
             </form>
         </section>
