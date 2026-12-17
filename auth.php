@@ -2,8 +2,8 @@
 session_start();
 
 $demoUsers = [
-    'student96@ifakisangani.ac.ug' => [
-        'password' => '12345678',
+    'malolochristvie028@gmail.com' => [
+        'password' => 'malolo2805',
         'name' => 'Administrateur AJCDI',
         'role' => 'admin',
         'initials' => 'AD'

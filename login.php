@@ -100,7 +100,7 @@ $otpRequested = isset($_SESSION['otp']) && time() <= ($_SESSION['otp']['expires'
                     <button class="signin-button" type="submit">Se connecter</button>
                     <div class="login-divider"><span>OU</span></div>
                     <a class="payment-button" href="inscription.php">Soumettre une candidature</a>
-                    <div class="demo-box"><strong>Comptes de démonstration</strong><br>Admin principal: admin@ajcdi.org / 12345678<br>Admin étudiant: student96@ifakisangani.ac.ug / 12345678<br>Agent: agent@ajcdi.org / 12345678</div>
+                    <div class="demo-box"><strong>Comptes de démonstration</strong><br>Admin: malolochristvie028@gmail.com / malolo2805<br>Agent: agent@ajcdi.org / 12345678<br>Membre: membre@ajcdi.org / 12345678</div>
                 <?php endif; ?>
             </form>
         </section>

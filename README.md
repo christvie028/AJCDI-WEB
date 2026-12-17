@@ -18,9 +18,9 @@ C:\xampp\mysql\bin\mysql.exe -u root -e "SOURCE C:/xampp/htdocs/AJCDI WEB/databa
 
 ## Comptes de démonstration
 
-- Administrateur: `admin@ajcdi.org` / `Admin123`
-- Agent: `agent@ajcdi.org` / `Agent123`
-- Membre: `membre@ajcdi.org` / `Membre123`
+- Administrateur: `malolochristvie028@gmail.com` / `malolo2805`
+- Agent: `agent@ajcdi.org` / `12345678`
+- Membre: `membre@ajcdi.org` / `12345678`
 
 Ces comptes sont temporaires. Avant une mise en ligne réelle, remplacez-les par des mots de passe hashés et configurez des comptes dans MySQL.
 
