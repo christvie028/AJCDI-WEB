@@ -1,0 +1,3 @@
+<?php require_once 'public-layout.php'; publicHeader('Contact','contact.php'); publicHero('Nous écrire','Contact & informations'); ?>
+<section class="page-section"><div class="container section-grid"><div><h2>Restons en contact</h2><p>République démocratique du Congo</p><p>Adresse e-mail : contact@ajcdi.org</p><p>Les coordonnées officielles, horaires et adresse du siège doivent être confirmés avant publication.</p></div><form class="public-form"><label>Nom complet<input name="name"></label><label>Adresse e-mail<input type="email" name="email"></label><label>Message<textarea name="message"></textarea></label><button type="button">Envoyer le message</button></form></div></section>
+<?php publicFooter(); ?>

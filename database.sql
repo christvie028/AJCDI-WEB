@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS ajcdi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ajcdi;
+
+CREATE TABLE IF NOT EXISTS registrations (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    reference VARCHAR(20) NOT NULL UNIQUE,
+    registration_type VARCHAR(40) NOT NULL,
+    full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    location VARCHAR(150) NOT NULL,
+    reason TEXT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'En attente',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

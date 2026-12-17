@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+  <title id="title">Logo AJCDI</title>
+  <desc id="desc">Logo institutionnel AJCDI avec symbole vert et doré</desc>
+  <rect width="720" height="180" fill="none"/>
+  <g transform="translate(18 18)">
+    <circle cx="72" cy="72" r="68" fill="#176b4d"/>
+    <circle cx="72" cy="72" r="57" fill="none" stroke="#ffffff" stroke-width="3" opacity=".92"/>
+    <path d="M72 26c-21 18-31 43-31 71 10-12 20-20 31-24 11 4 21 12 31 24 0-28-10-53-31-71z" fill="#dcae42"/>
+    <path d="M72 74v45M72 96H47M72 96h25M47 120h50" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="72" cy="54" r="8" fill="#ffffff"/>
+  </g>
+  <g transform="translate(178 42)">
+    <text x="0" y="58" fill="#15372a" font-family="Manrope, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="7">AJCDI</text>
+    <rect x="2" y="76" width="64" height="5" rx="2.5" fill="#dcae42"/>
+    <text x="78" y="84" fill="#68736e" font-family="DM Sans, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="1">Développer ensemble</text>
+  </g>
+</svg>

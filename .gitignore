@@ -1,0 +1,4 @@
+/.vscode/
+/vendor/
+/mail-config.php
+*.log
