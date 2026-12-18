@@ -8,10 +8,11 @@ Plateforme institutionnelle présentant les axes d’intervention de l’AJCDI, 
 
 1. Copiez le dossier dans `C:\xampp\htdocs\AJCDI WEB`.
 2. Démarrez Apache et MySQL dans le panneau XAMPP.
-3. Importez `database.sql` dans phpMyAdmin, ou utilisez la commande :
+3. Créez la base `ajcdi`, sélectionnez-la dans phpMyAdmin, puis importez `database.sql`. En ligne de commande :
 
 ```sh
-C:\xampp\mysql\bin\mysql.exe -u root -e "SOURCE C:/xampp/htdocs/AJCDI WEB/database.sql"
+C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE IF NOT EXISTS ajcdi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+C:\xampp\mysql\bin\mysql.exe -u root ajcdi -e "SOURCE C:/xampp/htdocs/AJCDI WEB/database.sql"
 ```
 
 4. Ouvrez :
@@ -79,7 +80,7 @@ AJCDI_DB_USER=${{MySQL.MYSQLUSER}}
 AJCDI_DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
 ```
 
-Remplacez `MySQL` dans les références par le nom exact du service de base de données. Importez ensuite `database.sql` dans cette base. Configurez également `AJCDI_ADMIN_EMAIL` et `AJCDI_ADMIN_PASSWORD` comme variables privées du service PHP. Pour l'envoi des codes de connexion, définissez aussi `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_GMAIL_RECIPIENT`; ajoutez `AJCDI_SMTP_HOST` et `AJCDI_SMTP_PORT` uniquement si votre fournisseur SMTP n'utilise pas `smtp.gmail.com:587`. Ne mettez pas ces secrets dans GitHub.
+Remplacez `MySQL` dans les références par le nom exact du service de base de données. Importez ensuite `database.sql` dans la base fournie par Railway; le fichier crée les tables dans la base sélectionnée, sans imposer un nom de base. Configurez également `AJCDI_ADMIN_EMAIL` et `AJCDI_ADMIN_PASSWORD` comme variables privées du service PHP. Pour l'envoi des codes de connexion, définissez aussi `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_GMAIL_RECIPIENT`; ajoutez `AJCDI_SMTP_HOST` et `AJCDI_SMTP_PORT` uniquement si votre fournisseur SMTP n'utilise pas `smtp.gmail.com:587`. Ne mettez pas ces secrets dans GitHub.
 
 Le déploiement public nécessite une connexion à Railway et peut nécessiter un forfait payant. Ce dépôt est préparé pour Railway, mais la création du service, l'import de la base et la génération du domaine public ne sont pas effectués tant que le compte Railway n'est pas connecté.
 
