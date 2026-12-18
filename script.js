@@ -33,10 +33,3 @@ sections.forEach((section) => observer.observe(section));
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const form = document.getElementById('registration-form');
-form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const success = form.querySelector('.form-success');
-    success.textContent = 'Votre demande a été enregistrée en démonstration. Le backend sera ajouté à l’étape suivante.';
-    form.reset();
-});

@@ -1,4 +1,8 @@
-# AJCDI - Plateforme institutionnelle
+# AJCDI - Développement local et communautaire
+
+Plateforme institutionnelle présentant les axes d’intervention de l’AJCDI, sa démarche et les possibilités de collaboration. Le site comprend un espace public, un formulaire d’inscription et un portail privé.
+
+**Contact :** [malolochristvie028@gmail.com](mailto:malolochristvie028@gmail.com) · [+243 979 743 220](tel:+243979743220)
 
 ## Démarrage avec XAMPP
 
@@ -16,13 +20,18 @@ C:\xampp\mysql\bin\mysql.exe -u root -e "SOURCE C:/xampp/htdocs/AJCDI WEB/databa
 - Inscription: http://localhost/AJCDI%20WEB/inscription.php
 - Connexion privée: http://localhost/AJCDI%20WEB/login.php
 
-## Comptes de démonstration
+N'ouvrez pas `index.html` en double-cliquant dessus et n'utilisez pas Live Server pour lancer le site: ces méthodes ne traitent pas PHP et peuvent afficher le code source. Démarrez Apache dans XAMPP, puis utilisez l'adresse `http://localhost/AJCDI%20WEB/index.php`.
 
-- Administrateur: `malolochristvie028@gmail.com` / `malolo2805`
-- Agent: `agent@ajcdi.org` / `12345678`
-- Membre: `membre@ajcdi.org` / `12345678`
+## Configuration du compte administrateur
 
-Ces comptes sont temporaires. Avant une mise en ligne réelle, remplacez-les par des mots de passe hashés et configurez des comptes dans MySQL.
+Les mots de passe de démonstration ne sont plus intégrés au dépôt. Pour activer un compte administrateur local, définissez ces variables dans PowerShell avec votre adresse et un mot de passe unique:
+
+```powershell
+setx AJCDI_ADMIN_EMAIL "votre-adresse@gmail.com"
+setx AJCDI_ADMIN_PASSWORD "choisissez-un-mot-de-passe-unique"
+```
+
+Redémarrez Apache après avoir défini les variables. Sur l’hébergeur, configurez-les dans les variables privées du service PHP; ne les ajoutez jamais au dépôt GitHub. Les comptes des autres rôles doivent être créés dans MySQL.
 
 ## Vérification Gmail à deux étapes
 
@@ -42,7 +51,37 @@ MTN ou Vodacom permettent uniquement la connexion Internet. Ils ne sont pas util
 
 ## Publication sur GitHub
 
-GitHub héberge les fichiers HTML/CSS/JavaScript, mais pas PHP ni MySQL. GitHub Pages peut donc publier une démonstration publique statique, tandis que le portail privé AJCDI doit être installé sur un hébergement PHP/MariaDB ou un serveur VPS.
+GitHub sert à stocker le code, mais GitHub Pages n'exécute ni PHP ni MySQL. Pour faire fonctionner toutes les pages PHP, y compris les inscriptions et l'espace privé, déployez le dépôt sur un hébergement qui fournit PHP 8+ et MySQL/MariaDB, ou sur un VPS configuré avec PHP, un serveur web et MySQL/MariaDB. Le site et la base de données doivent être accessibles depuis cet hébergement; GitHub seul ne suffit pas.
+
+Sur l'hébergement, créez la base de données et importez `database.sql`, puis configurez ces variables d'environnement avec les identifiants fournis par l'hébergeur:
+
+```text
+AJCDI_DB_HOST=adresse-du-serveur-mysql
+AJCDI_DB_PORT=3306
+AJCDI_DB_NAME=nom-de-la-base
+AJCDI_DB_USER=utilisateur-mysql
+AJCDI_DB_PASSWORD=mot-de-passe-mysql
+```
+
+En local, XAMPP continue d'utiliser par défaut `127.0.0.1`, l'utilisateur `root` et la base `ajcdi`. Ne publiez jamais les mots de passe dans le dépôt GitHub. Si les fonctions d'envoi d'e-mail sont utilisées en production, configurez aussi les paramètres SMTP de l'hébergement.
+
+GitHub Pages peut uniquement publier la partie statique (HTML/CSS/JavaScript); elle ne remplacera pas l'application PHP complète.
+
+### Déploiement Railway
+
+Le dépôt contient un `Dockerfile` pour déployer l'application PHP sur Railway. Dans Railway, créez un projet depuis le dépôt GitHub, ajoutez un service MySQL, puis reliez les variables du service MySQL aux variables de l'application:
+
+```text
+AJCDI_DB_HOST=${{MySQL.MYSQLHOST}}
+AJCDI_DB_PORT=${{MySQL.MYSQLPORT}}
+AJCDI_DB_NAME=${{MySQL.MYSQLDATABASE}}
+AJCDI_DB_USER=${{MySQL.MYSQLUSER}}
+AJCDI_DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+```
+
+Remplacez `MySQL` dans les références par le nom exact du service de base de données. Importez ensuite `database.sql` dans cette base. Configurez également `AJCDI_ADMIN_EMAIL` et `AJCDI_ADMIN_PASSWORD` comme variables privées du service PHP. Pour l'envoi des codes de connexion, définissez aussi `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_GMAIL_RECIPIENT`; ajoutez `AJCDI_SMTP_HOST` et `AJCDI_SMTP_PORT` uniquement si votre fournisseur SMTP n'utilise pas `smtp.gmail.com:587`. Ne mettez pas ces secrets dans GitHub.
+
+Le déploiement public nécessite une connexion à Railway et peut nécessiter un forfait payant. Ce dépôt est préparé pour Railway, mais la création du service, l'import de la base et la génération du domaine public ne sont pas effectués tant que le compte Railway n'est pas connecté.
 
 Exemple d’envoi du dépôt :
 

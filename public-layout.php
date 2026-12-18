@@ -5,7 +5,7 @@ function publicHeader(string $title, string $active = ''): void
         'about.php' => 'À propos',
         'domains.php' => 'Domaines',
         'projects.php' => 'Projets',
-        'team.php' => 'Équipe',
+        'team.php' => 'Notre approche',
         'partners.php' => 'Partenaires',
         'news.php' => 'Actualités',
         'contact.php' => 'Contact'
@@ -21,7 +21,7 @@ function publicHeader(string $title, string $active = ''): void
 
 function publicFooter(): void
 {
-    echo '<footer class="public-footer"><div class="container footer-grid"><div><strong>AJCDI</strong><p>Organisation engagée pour le développement local et communautaire.</p></div><div><strong>Navigation</strong><a href="about.php">À propos</a><a href="projects.php">Projets</a><a href="news.php">Actualités</a></div><div><strong>Accès</strong><a href="inscription.php">Inscription</a><a href="contact.php">Contact</a><a href="login.php">Portail privé</a></div></div><div class="container footer-bottom">© ' . date('Y') . ' AJCDI. Tous droits réservés.</div></footer></body></html>';
+    echo '<footer class="public-footer"><div class="container footer-grid"><div><strong>AJCDI</strong><p>Développement local et communautaire.</p></div><div><strong>Navigation</strong><a href="about.php">À propos</a><a href="domains.php">Domaines</a><a href="projects.php">Projets</a><a href="team.php">Notre approche</a></div><div><strong>Accès</strong><a href="partners.php">Partenariats</a><a href="contact.php">Contact</a><a href="login.php">Portail privé</a></div><div><strong>Contact</strong><a href="mailto:malolochristvie028@gmail.com">malolochristvie028@gmail.com</a><a href="tel:+243979743220">+243 979 743 220</a></div></div><div class="container footer-bottom">© ' . date('Y') . ' AJCDI. Tous droits réservés.</div></footer></body></html>';
 }
 
 function publicHero(string $label, string $title): void

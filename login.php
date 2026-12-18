@@ -43,18 +43,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') !== 'otp') {
         exit;
     }
 
-    if (isset($demoUsers[$email]) && hash_equals($demoUsers[$email]['password'], $password)) {
+    if (isset($configuredUsers[$email]) && hash_equals($configuredUsers[$email]['password'], $password)) {
         $code = (string) random_int(100000, 999999);
-        $config = require __DIR__ . '/mail-config.php';
-        $recipient = $config['otp_recipient'];
+        $configPath = __DIR__ . '/mail-config.php';
+        $config = is_file($configPath) ? require $configPath : [];
+        $username = (string) ($config['username'] ?? getenv('AJCDI_GMAIL_USERNAME'));
+        $appPassword = (string) ($config['app_password'] ?? getenv('AJCDI_GMAIL_APP_PASSWORD'));
+        $recipient = (string) ($config['otp_recipient'] ?? getenv('AJCDI_GMAIL_RECIPIENT'));
 
         try {
-            if ($config['username'] === '' || $config['app_password'] === '' || $recipient === '') {
+            if ($username === '' || $appPassword === '' || $recipient === '') {
                 $_SESSION['user'] = [
                     'email' => $email,
-                    'name' => $demoUsers[$email]['name'],
-                    'role' => $demoUsers[$email]['role'],
-                    'initials' => $demoUsers[$email]['initials']
+                    'name' => $configuredUsers[$email]['name'],
+                    'role' => $configuredUsers[$email]['role'],
+                    'initials' => $configuredUsers[$email]['initials']
                 ];
                 header('Location: dashboard.php');
                 exit;
@@ -64,9 +67,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') !== 'otp') {
             $_SESSION['otp'] = ['hash' => hash('sha256', $code), 'expires' => time() + 600];
             $_SESSION['pending_user'] = [
                 'email' => $email,
-                'name' => $demoUsers[$email]['name'],
-                'role' => $demoUsers[$email]['role'],
-                'initials' => $demoUsers[$email]['initials']
+                'name' => $configuredUsers[$email]['name'],
+                'role' => $configuredUsers[$email]['role'],
+                'initials' => $configuredUsers[$email]['initials']
             ];
         } catch (Throwable $exception) {
             $error = 'L’e-mail n’a pas pu être envoyé. Vérifiez la configuration Gmail.';

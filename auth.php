@@ -1,32 +1,18 @@
 <?php
 session_start();
 
-$demoUsers = [
-    'malolochristvie028@gmail.com' => [
-        'password' => 'malolo2805',
+$configuredUsers = [];
+$adminEmail = strtolower(trim((string) getenv('AJCDI_ADMIN_EMAIL')));
+$adminPassword = getenv('AJCDI_ADMIN_PASSWORD');
+
+if ($adminEmail !== '' && $adminPassword !== false && $adminPassword !== '') {
+    $configuredUsers[$adminEmail] = [
+        'password' => $adminPassword,
         'name' => 'Administrateur AJCDI',
         'role' => 'admin',
         'initials' => 'AD'
-    ],
-    'admin@ajcdi.org' => [
-        'password' => '12345678',
-        'name' => 'Directeur général',
-        'role' => 'admin',
-        'initials' => 'DG'
-    ],
-    'agent@ajcdi.org' => [
-        'password' => '12345678',
-        'name' => 'Agent de terrain',
-        'role' => 'agent',
-        'initials' => 'AT'
-    ],
-    'membre@ajcdi.org' => [
-        'password' => '12345678',
-        'name' => 'Membre AJCDI',
-        'role' => 'member',
-        'initials' => 'MA'
-    ]
-];
+    ];
+}
 
 function isLoggedIn(): bool
 {

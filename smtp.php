@@ -6,7 +6,30 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 function sendOtpEmail(string $recipient, string $code): void
 {
-    $config = require __DIR__ . '/mail-config.php';
+    $configPath = __DIR__ . '/mail-config.php';
+    $config = is_file($configPath) ? require $configPath : [];
+    $config = array_replace([
+        'host' => 'smtp.gmail.com',
+        'port' => 587,
+        'username' => '',
+        'app_password' => '',
+        'from_name' => 'AJCDI',
+        'otp_recipient' => '',
+    ], $config);
+
+    foreach ([
+        'host' => 'AJCDI_SMTP_HOST',
+        'port' => 'AJCDI_SMTP_PORT',
+        'username' => 'AJCDI_GMAIL_USERNAME',
+        'app_password' => 'AJCDI_GMAIL_APP_PASSWORD',
+        'from_name' => 'AJCDI_SMTP_FROM_NAME',
+        'otp_recipient' => 'AJCDI_GMAIL_RECIPIENT',
+    ] as $key => $environmentVariable) {
+        $value = getenv($environmentVariable);
+        if ($value !== false) {
+            $config[$key] = $value;
+        }
+    }
 
     if ($config['username'] === '' || $config['app_password'] === '' || $recipient === '') {
         throw new RuntimeException('Configuration Gmail incomplète.');

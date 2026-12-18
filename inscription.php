@@ -12,12 +12,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = trim($_POST['phone'] ?? '');
     $location = trim($_POST['location'] ?? '');
     $message = trim($_POST['message'] ?? '');
-    $password = trim($_POST['password'] ?? '12345678');
+    $password = $_POST['password'] ?? '';
 
     $allowedTypes = ['Membre', 'Agent / Volontaire', 'Bénéficiaire', 'Partenaire'];
 
     if (!in_array($type, $allowedTypes, true) || $name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $phone === '' || $location === '') {
         $error = 'Veuillez remplir correctement tous les champs obligatoires.';
+    } elseif ($type === 'Membre' && strlen($password) < 8) {
+        $error = 'Pour créer un compte membre, choisissez un mot de passe d’au moins 8 caractères.';
     } else {
         try {
             $reference = 'AJC-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 8));
@@ -26,7 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute();
 
             if ($type === 'Membre') {
-                $password = $password === '' ? '12345678' : $password;
                 $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
                 $account = db()->prepare('INSERT INTO accounts (full_name, email, password_hash, role, is_active) VALUES (?, ?, ?, ?, 1)');
@@ -50,5 +51,5 @@ publicHero('Rejoignez-nous','Formulaire d’inscription');
 <section class="page-section"><div class="container form-wrap"><div><h2>Choisissez votre parcours</h2><p>Vous pouvez déposer une candidature comme membre, agent, bénéficiaire ou partenaire. Vous recevrez une référence unique à conserver.</p></div><form class="public-form" method="post">
 <?php if ($confirmation): ?><div class="notice" style="margin-bottom:14px"><?= htmlspecialchars($confirmation) ?></div><?php endif; ?>
 <?php if ($error): ?><div class="alert" style="margin-bottom:14px"><?= htmlspecialchars($error) ?></div><?php endif; ?>
-<label>Type d’inscription<select name="type" required><option value="">Sélectionner</option><option>Membre</option><option>Agent / Volontaire</option><option>Bénéficiaire</option><option>Partenaire</option></select></label><label>Nom complet<input name="name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required></label><label>Adresse e-mail<input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required></label><label>Téléphone<input name="phone" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>" required></label><label>Province / Ville<input name="location" value="<?= htmlspecialchars($_POST['location'] ?? '') ?>" required></label><label>Mot de passe<input type="password" name="password" minlength="8" placeholder="12345678 par défaut"></label><small>Pour les membres, ce mot de passe permet la connexion. Minimum 8 caractères.</small><label>Motif<textarea name="message"><?= htmlspecialchars($_POST['message'] ?? '') ?></textarea></label><button type="submit">Créer le compte ou soumettre la candidature</button></form></div></section>
+<label>Type d’inscription<select name="type" required><option value="">Sélectionner</option><option>Membre</option><option>Agent / Volontaire</option><option>Bénéficiaire</option><option>Partenaire</option></select></label><label>Nom complet<input name="name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required></label><label>Adresse e-mail<input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required></label><label>Téléphone<input name="phone" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>" required></label><label>Province / Ville<input name="location" value="<?= htmlspecialchars($_POST['location'] ?? '') ?>" required></label><label>Mot de passe<input type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Obligatoire pour un compte membre"></label><small>Les membres doivent choisir un mot de passe d’au moins 8 caractères.</small><label>Motif<textarea name="message"><?= htmlspecialchars($_POST['message'] ?? '') ?></textarea></label><button type="submit">Créer le compte ou soumettre la candidature</button></form></div></section>
 <?php publicFooter(); ?>
