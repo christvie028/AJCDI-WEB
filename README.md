@@ -84,6 +84,22 @@ Remplacez `MySQL` dans les références par le nom exact du service de base de d
 
 Le déploiement public nécessite une connexion à Railway et peut nécessiter un forfait payant. Ce dépôt est préparé pour Railway, mais la création du service, l'import de la base et la génération du domaine public ne sont pas effectués tant que le compte Railway n'est pas connecté.
 
+### Option de base MySQL gratuite
+
+Railway Free inclut jusqu'à 5 USD d'usage mensuel, mais les services peuvent se mettre en veille et la base MySQL doit être dans le même projet que l'application. Une autre option est TiDB Cloud Starter, compatible avec le protocole MySQL et doté d'un quota gratuit limité. Créez une instance TiDB Starter, activez son point de terminaison public et sa liste d'accès réseau, puis ajoutez ces variables au service PHP Railway:
+
+```text
+AJCDI_DB_HOST=adresse-du-cluster-tidb
+AJCDI_DB_PORT=4000
+AJCDI_DB_NAME=nom-de-la-base
+AJCDI_DB_USER=utilisateur-tidb
+AJCDI_DB_PASSWORD=mot-de-passe-tidb
+AJCDI_DB_SSL=1
+AJCDI_DB_SSL_CA=/etc/ssl/certs
+```
+
+Importez `database.sql` dans la base TiDB. Le service PHP utilise TLS lorsque `AJCDI_DB_SSL=1`; en local, TLS reste désactivé par défaut. TiDB facture l'usage qui dépasse le quota gratuit: vérifiez la page de consommation et configurez les limites disponibles dans votre compte.
+
 Exemple d’envoi du dépôt :
 
 ```sh
