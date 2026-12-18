@@ -1,9 +1,11 @@
 <?php
 require_once 'public-layout.php';
 require_once 'db.php';
+require_once 'smtp.php';
 
 $confirmation = '';
 $error = '';
+$mailWarning = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $type = trim($_POST['type'] ?? '');
@@ -39,6 +41,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $confirmation = 'Candidature enregistrée. Votre référence est ' . $reference . '. Le compte sera activé après validation administrative.';
             }
+
+            try {
+                sendRegistrationNotification([
+                    'reference' => $reference,
+                    'registration_type' => $type,
+                    'full_name' => $name,
+                    'email' => $email,
+                    'phone' => $phone,
+                    'location' => $location,
+                    'reason' => $message,
+                ]);
+            } catch (Throwable $mailException) {
+                $mailWarning = 'La candidature est enregistrée, mais l’e-mail de notification n’a pas pu être envoyé.';
+            }
         } catch (Throwable $exception) {
             $error = 'La candidature n’a pas pu être enregistrée. Vérifiez que MySQL est démarré.';
         }
@@ -51,5 +67,6 @@ publicHero('Rejoignez-nous','Formulaire d’inscription');
 <section class="page-section"><div class="container form-wrap"><div><h2>Choisissez votre parcours</h2><p>Vous pouvez déposer une candidature comme membre, agent, bénéficiaire ou partenaire. Vous recevrez une référence unique à conserver.</p></div><form class="public-form" method="post">
 <?php if ($confirmation): ?><div class="notice" style="margin-bottom:14px"><?= htmlspecialchars($confirmation) ?></div><?php endif; ?>
 <?php if ($error): ?><div class="alert" style="margin-bottom:14px"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+<?php if ($mailWarning): ?><div class="alert" style="margin-bottom:14px"><?= htmlspecialchars($mailWarning) ?></div><?php endif; ?>
 <label>Type d’inscription<select name="type" required><option value="">Sélectionner</option><option>Membre</option><option>Agent / Volontaire</option><option>Bénéficiaire</option><option>Partenaire</option></select></label><label>Nom complet<input name="name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required></label><label>Adresse e-mail<input type="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required></label><label>Téléphone<input name="phone" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>" required></label><label>Province / Ville<input name="location" value="<?= htmlspecialchars($_POST['location'] ?? '') ?>" required></label><label>Mot de passe<input type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Obligatoire pour un compte membre"></label><small>Les membres doivent choisir un mot de passe d’au moins 8 caractères.</small><label>Motif<textarea name="message"><?= htmlspecialchars($_POST['message'] ?? '') ?></textarea></label><button type="submit">Créer le compte ou soumettre la candidature</button></form></div></section>
 <?php publicFooter(); ?>

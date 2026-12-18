@@ -4,7 +4,7 @@ use PHPMailer\PHPMailer\SMTP;
 
 require_once __DIR__ . '/vendor/autoload.php';
 
-function sendOtpEmail(string $recipient, string $code): void
+function smtpConfig(): array
 {
     $configPath = __DIR__ . '/mail-config.php';
     $config = is_file($configPath) ? require $configPath : [];
@@ -31,7 +31,12 @@ function sendOtpEmail(string $recipient, string $code): void
         }
     }
 
-    if ($config['username'] === '' || $config['app_password'] === '' || $recipient === '') {
+    return $config;
+}
+
+function createSmtpMailer(array $config): PHPMailer
+{
+    if ($config['username'] === '' || $config['app_password'] === '') {
         throw new RuntimeException('Configuration Gmail incomplète.');
     }
 
@@ -46,10 +51,57 @@ function sendOtpEmail(string $recipient, string $code): void
     $mailer->CharSet = 'UTF-8';
 
     $mailer->setFrom($config['username'], $config['from_name']);
+    return $mailer;
+}
+
+function sendOtpEmail(string $recipient, string $code): void
+{
+    if ($recipient === '') {
+        throw new RuntimeException('Adresse de notification non configurée.');
+    }
+
+    $config = smtpConfig();
+    $mailer = createSmtpMailer($config);
     $mailer->addAddress($recipient);
     $mailer->Subject = 'Code de connexion AJCDI';
     $mailer->isHTML(true);
     $mailer->Body = '<div style="font-family:Arial,sans-serif"><h2>Connexion AJCDI</h2><p>Votre code de vérification est:</p><div style="font-size:28px;font-weight:bold;letter-spacing:6px">' . htmlspecialchars($code) . '</div><p>Ce code expire dans 10 minutes.</p></div>';
     $mailer->AltBody = 'Votre code de vérification AJCDI est ' . $code . '. Il expire dans 10 minutes.';
+    $mailer->send();
+}
+
+function sendRegistrationNotification(array $registration): void
+{
+    $config = smtpConfig();
+    $recipient = $config['otp_recipient'];
+    if ($recipient === '') {
+        throw new RuntimeException('Adresse de notification non configurée.');
+    }
+
+    $mailer = createSmtpMailer($config);
+    $mailer->addAddress($recipient);
+    $mailer->Subject = 'Nouvelle candidature AJCDI - ' . $registration['reference'];
+
+    $labels = [
+        'reference' => 'Référence',
+        'registration_type' => 'Type de candidature',
+        'full_name' => 'Nom complet',
+        'email' => 'Adresse e-mail',
+        'phone' => 'Téléphone',
+        'location' => 'Province / Ville',
+        'reason' => 'Motif',
+    ];
+    $rows = '';
+    $text = "Nouvelle candidature AJCDI\n\n";
+
+    foreach ($labels as $key => $label) {
+        $value = (string) ($registration[$key] ?? '');
+        $rows .= '<tr><th align="left">' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</th><td>' . nl2br(htmlspecialchars($value, ENT_QUOTES, 'UTF-8')) . '</td></tr>';
+        $text .= $label . ': ' . $value . "\n";
+    }
+
+    $mailer->isHTML(true);
+    $mailer->Body = '<div style="font-family:Arial,sans-serif"><h2>Nouvelle candidature AJCDI</h2><table cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse">' . $rows . '</table></div>';
+    $mailer->AltBody = $text;
     $mailer->send();
 }
