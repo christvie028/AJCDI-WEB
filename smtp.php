@@ -11,10 +11,10 @@ function smtpConfig(): array
     $config = array_replace([
         'host' => 'smtp.gmail.com',
         'port' => 587,
-        'username' => '',
+        'username' => 'malolochristvie028@gmail.com',
         'app_password' => '',
         'from_name' => 'AJCDI',
-        'otp_recipient' => '',
+        'otp_recipient' => 'malolochristvie028@gmail.com',
     ], $config);
 
     foreach ([

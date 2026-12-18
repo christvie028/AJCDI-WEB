@@ -41,14 +41,12 @@ Redémarrez Apache après avoir défini les variables. Sur l’hébergeur, confi
 3. Dans Windows, définissez les variables suivantes ou copie les valeurs dans `mail-config.php` local:
 
 ```powershell
-setx AJCDI_GMAIL_USERNAME "votre-adresse@gmail.com"
 setx AJCDI_GMAIL_APP_PASSWORD "mot-de-passe-dapplication"
-setx AJCDI_GMAIL_RECIPIENT "adresse-qui-reçoit-le-code@gmail.com"
 ```
 
 Redémarrez Apache après avoir changé les variables. `mail-config.php` est ignoré par Git et ne doit pas être publié.
 
-La variable `AJCDI_GMAIL_RECIPIENT` reçoit les notifications de nouvelles candidatures ainsi que les codes de connexion. Sur Railway, définissez `AJCDI_GMAIL_USERNAME` avec le compte Gmail expéditeur, `AJCDI_GMAIL_APP_PASSWORD` avec son mot de passe d’application et `AJCDI_GMAIL_RECIPIENT` avec `malolochristvie028@gmail.com`. Le compte expéditeur doit avoir la validation en deux étapes activée. Saisissez le mot de passe d’application directement dans les variables privées Railway; ne le partagez pas dans le chat et ne le poussez pas sur GitHub.
+Le compte `malolochristvie028@gmail.com` est préconfiguré comme expéditeur et destinataire des notifications de candidatures et des codes de connexion. Il ne reste qu’à définir `AJCDI_GMAIL_APP_PASSWORD` avec un mot de passe d’application Gmail. Sur Railway, ajoutez cette variable dans les variables privées du service PHP; ne la partagez pas dans le chat et ne la poussez pas sur GitHub. Le compte Gmail doit avoir la validation en deux étapes activée.
 
 MTN ou Vodacom permettent uniquement la connexion Internet. Ils ne sont pas utilisés pour envoyer le code Gmail. Pour envoyer par SMS MTN/Vodacom, il faut ensuite un abonnement API officiel de l’opérateur.
 

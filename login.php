@@ -45,11 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') !== 'otp') {
 
     if (isset($configuredUsers[$email]) && hash_equals($configuredUsers[$email]['password'], $password)) {
         $code = (string) random_int(100000, 999999);
-        $configPath = __DIR__ . '/mail-config.php';
-        $config = is_file($configPath) ? require $configPath : [];
-        $username = (string) ($config['username'] ?? getenv('AJCDI_GMAIL_USERNAME'));
-        $appPassword = (string) ($config['app_password'] ?? getenv('AJCDI_GMAIL_APP_PASSWORD'));
-        $recipient = (string) ($config['otp_recipient'] ?? getenv('AJCDI_GMAIL_RECIPIENT'));
+        $config = smtpConfig();
+        $username = $config['username'];
+        $appPassword = $config['app_password'];
+        $recipient = $config['otp_recipient'];
 
         try {
             if ($username === '' || $appPassword === '' || $recipient === '') {
