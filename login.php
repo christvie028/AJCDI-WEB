@@ -87,8 +87,10 @@ $otpRequested = isset($_SESSION['otp']) && time() <= ($_SESSION['otp']['expires'
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - AJCDI</title>
     <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="language.css">
 </head>
 <body>
+    <label class="language-switcher auth-language-control"><span class="sr-only">Choisir la langue / Choose language / Chagua lugha</span><select data-language-selector aria-label="Choisir la langue / Choose language / Chagua lugha"><option value="fr">Français</option><option value="en">English</option><option value="sw">Kiswahili</option></select></label>
     <main class="auth-page university-login">
         <section class="auth-visual university-side">
             <a class="auth-brand" href="index.php"><img src="assets-ajcdi-logo.svg" alt="AJCDI - Développer ensemble"></a>
@@ -138,5 +140,6 @@ if (passwordInput && passwordToggle) {
     });
 }
 </script>
+<script src="language.js"></script>
 </body>
 </html>

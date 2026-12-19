@@ -4,6 +4,10 @@ Plateforme institutionnelle présentant les axes d’intervention de l’AJCDI, 
 
 **Contact :** [malolochristvie028@gmail.com](mailto:malolochristvie028@gmail.com) · [+243 979 743 220](tel:+243979743220)
 
+## Langues du site
+
+Le site public propose le français, l’anglais et le kiswahili dans le sélecteur de langue. Le choix est mémorisé dans le navigateur et conservé lors de la navigation entre les pages publiques. Les traductions sont intégrées au site; elles ne nécessitent pas de service de traduction externe.
+
 ## Démarrage avec XAMPP
 
 1. Copiez le dossier dans `C:\xampp\htdocs\AJCDI WEB`.
@@ -52,7 +56,7 @@ MTN ou Vodacom permettent uniquement la connexion Internet. Ils ne sont pas util
 
 ## Publication sur GitHub
 
-GitHub sert à stocker le code, mais GitHub Pages n'exécute ni PHP ni MySQL. Pour faire fonctionner toutes les pages PHP, y compris les inscriptions et l'espace privé, déployez le dépôt sur un hébergement qui fournit PHP 8+ et MySQL/MariaDB, ou sur un VPS configuré avec PHP, un serveur web et MySQL/MariaDB. Le site et la base de données doivent être accessibles depuis cet hébergement; GitHub seul ne suffit pas.
+GitHub sert à stocker le code, mais GitHub Pages n'exécute ni PHP ni MySQL. L’adresse [GitHub Pages actuelle](https://christvie028.github.io/AJCDI-WEB/) ne sert que les fichiers statiques: les formulaires PHP, les inscriptions et l’espace privé nécessitent le service Railway.
 
 Sur l'hébergement, créez la base de données et importez `database.sql`, puis configurez ces variables d'environnement avec les identifiants fournis par l'hébergeur:
 
@@ -82,11 +86,13 @@ AJCDI_DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
 
 Remplacez `MySQL` dans les références par le nom exact du service de base de données. Importez ensuite `database.sql` dans la base fournie par Railway; le fichier crée les tables dans la base sélectionnée, sans imposer un nom de base. Configurez également `AJCDI_ADMIN_EMAIL` et `AJCDI_ADMIN_PASSWORD` comme variables privées du service PHP. Pour l'envoi des codes de connexion, définissez aussi `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_GMAIL_RECIPIENT`; ajoutez `AJCDI_SMTP_HOST` et `AJCDI_SMTP_PORT` uniquement si votre fournisseur SMTP n'utilise pas `smtp.gmail.com:587`. Ne mettez pas ces secrets dans GitHub.
 
-Le déploiement public nécessite une connexion à Railway et peut nécessiter un forfait payant. Ce dépôt est préparé pour Railway, mais la création du service, l'import de la base et la génération du domaine public ne sont pas effectués tant que le compte Railway n'est pas connecté.
+Un déploiement Railway en production est déjà associé au dépôt; son dernier statut public consultable était « success » le 18 décembre 2026. Le domaine public Railway et la configuration de sa base ne sont pas visibles dans les informations du dépôt: vérifiez-les dans le compte Railway avant de partager l’adresse ou de traiter des inscriptions.
 
-### Option de base MySQL gratuite
+D'après la [grille tarifaire Railway](https://railway.com/pricing) consultée le 20 décembre 2026, le forfait Free comprend 5 USD de crédits d’usage par mois; les services dynamiques peuvent se mettre en veille après une période d’inactivité. Les bases de données gérées commencent sur Hobby (5 USD/mois). Vérifiez les conditions et le coût de la base avant toute publication ou mise à niveau.
 
-Railway Free inclut jusqu'à 5 USD d'usage mensuel, mais les services peuvent se mettre en veille et la base MySQL doit être dans le même projet que l'application. Une autre option est TiDB Cloud Starter, compatible avec le protocole MySQL et doté d'un quota gratuit limité. Créez une instance TiDB Starter, activez son point de terminaison public et sa liste d'accès réseau, puis ajoutez ces variables au service PHP Railway:
+### Base de données externe
+
+Pour limiter les frais, une base de données externe compatible MySQL peut être utilisée si son fournisseur propose un quota adapté et autorise les connexions depuis Railway. Vérifiez les tarifs, limites, sauvegardes, règles réseau et exigences TLS directement auprès du fournisseur avant d’y importer des données. Par exemple, TiDB Cloud Starter utilise le protocole MySQL; si vous le choisissez, activez son point de terminaison public et configurez l’accès réseau, puis ajoutez les variables suivantes au service PHP Railway:
 
 ```text
 AJCDI_DB_HOST=adresse-du-cluster-tidb
@@ -98,17 +104,8 @@ AJCDI_DB_SSL=1
 AJCDI_DB_SSL_CA=/etc/ssl/certs
 ```
 
-Importez `database.sql` dans la base TiDB. Le service PHP utilise TLS lorsque `AJCDI_DB_SSL=1`; en local, TLS reste désactivé par défaut. TiDB facture l'usage qui dépasse le quota gratuit: vérifiez la page de consommation et configurez les limites disponibles dans votre compte.
+Importez `database.sql` dans la base TiDB. Le service PHP utilise TLS lorsque `AJCDI_DB_SSL=1`; en local, TLS reste désactivé par défaut. Vérifiez les quotas et frais actuels dans votre compte fournisseur.
 
-Exemple d’envoi du dépôt :
+Un iPhone personnel n’est pas un hébergement adapté pour servir le site en continu: il dépend de l’alimentation, du réseau mobile, des restrictions iOS et ne fournit pas un environnement d’hébergement PHP/MySQL fiable. Utilisez un hébergeur web ou une plateforme cloud.
 
-```sh
-git init
-git add .
-git commit -m "Initial AJCDI platform"
-git branch -M main
-git remote add origin https://github.com/VOTRE-NOM/AJCDI-WEB.git
-git push -u origin main
-```
-
-Ensuite, activez GitHub Pages depuis **Settings > Pages > Deploy from branch > main**. GitHub fournit généralement une adresse comme `https://VOTRE-NOM.github.io/AJCDI-WEB/` pour les fichiers publics statiques.
+Les modifications envoyées à la branche `master` peuvent déclencher les déploiements configurés. GitHub Pages reste une vitrine statique et ne remplace pas l’application PHP sur Railway.

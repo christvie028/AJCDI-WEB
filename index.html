@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="language.css">
 </head>
 <body>
     <header class="site-header" id="accueil">
@@ -32,6 +33,7 @@
             </nav>
 
             <a class="button button-small header-cta" href="inscription.php">Nous rejoindre</a>
+            <label class="language-switcher"><span class="sr-only">Choisir la langue / Choose language / Chagua lugha</span><select data-language-selector aria-label="Choisir la langue / Choose language / Chagua lugha"><option value="fr">Français</option><option value="en">English</option><option value="sw">Kiswahili</option></select></label>
         </div>
     </header>
 
@@ -185,5 +187,6 @@
     </footer>
 
     <script src="script.js?v=2"></script>
+    <script src="language.js"></script>
 </body>
 </html>
