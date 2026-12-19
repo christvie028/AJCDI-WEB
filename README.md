@@ -8,6 +8,15 @@ Plateforme institutionnelle présentant les axes d’intervention de l’AJCDI, 
 
 Le site public propose le français, l’anglais et le kiswahili dans le sélecteur de langue. Le choix est mémorisé dans le navigateur et conservé lors de la navigation entre les pages publiques. Les traductions sont intégrées au site; elles ne nécessitent pas de service de traduction externe.
 
+## Références publiques et collaborations historiques
+
+Les pages « Projets », « Partenaires », « À propos » et « Contact » reprennent des éléments du portefeuille et du blog publics de l’AJCDI, notamment des missions datées de 2009 à 2017, une publication de janvier 2018 sur l’Ituri et l’adresse du bureau de Kisangani. Les éléments sont attribués aux publications de l’organisation; ils ne constituent pas une vérification indépendante ni une preuve que les projets ou partenariats sont encore actifs. L’adresse de Kisangani est signalée comme à confirmer.
+
+Sources AJCDI :
+- [Historique et portefeuille d’expériences](https://ajcdi.blogspot.com/p/qui-sommes-nous.html)
+- [Publication sur les activités en Ituri (20 janvier 2018)](https://ajcdi.blogspot.com/2018/01/blog-post.html)
+- [Adresses publiées par l’AJCDI](https://ajcdi.blogspot.com/p/nos-adresses.html)
+
 ## Démarrage avec XAMPP
 
 1. Copiez le dossier dans `C:\xampp\htdocs\AJCDI WEB`.
