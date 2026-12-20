@@ -2,20 +2,26 @@
 
 Plateforme institutionnelle présentant les axes d’intervention de l’AJCDI, sa démarche et les possibilités de collaboration. Le site comprend un espace public, un formulaire d’inscription et un portail privé.
 
-**Contact :** [malolochristvie028@gmail.com](mailto:malolochristvie028@gmail.com) · [+243 979 743 220](tel:+243979743220)
+**Contact AJCDI — Bunia :** [ajcdi2020@gmail.com](mailto:ajcdi2020@gmail.com) · [+243 812 006 372](tel:+243812006372) · [+243 853 147 040](tel:+243853147040)
+
+**Contact personnel du responsable :** [malolochristvie028@gmail.com](mailto:malolochristvie028@gmail.com) · [+243 979 743 220](tel:+243979743220)
 
 ## Langues du site
 
-Le site public propose le français, l’anglais et le kiswahili dans le sélecteur de langue. Le choix est mémorisé dans le navigateur et conservé lors de la navigation entre les pages publiques. Les traductions sont intégrées au site; elles ne nécessitent pas de service de traduction externe.
+Le site public propose le français, l’anglais et le kiswahili dans le sélecteur de langue. Le choix est mémorisé dans le navigateur et conservé lors de la navigation entre les pages publiques. Les traductions sont intégrées au site; elles ne nécessitent pas de service de traduction externe ni d’API payante. Pour les autres langues, le navigateur peut proposer sa propre fonction de traduction, selon la langue et l’appareil; le site ne garantit pas une traduction intégrée dans toutes les langues.
 
 ## Références publiques et collaborations historiques
 
-Les pages « Projets », « Partenaires », « À propos » et « Contact » reprennent des éléments du portefeuille et du blog publics de l’AJCDI, notamment des missions datées de 2009 à 2017, une publication de janvier 2018 sur l’Ituri et l’adresse du bureau de Kisangani. Les éléments sont attribués aux publications de l’organisation; ils ne constituent pas une vérification indépendante ni une preuve que les projets ou partenariats sont encore actifs. L’adresse de Kisangani est signalée comme à confirmer.
+La page [Chronologie des projets](projects.html) reprend les références historiques datées de 2007 à 2017 trouvées dans le portefeuille public de l’AJCDI, ainsi qu’une publication de janvier 2018 portant sur les activités de 2017 en Ituri. Aucune référence publique attribuable sans ambiguïté confirmant un projet actif en 2026 n’a été trouvée. Les éléments historiques sont attribués aux publications de l’organisation; ils ne constituent pas une vérification indépendante ni une preuve que les projets ou partenariats sont encore actifs. Une année sans référence publiée ne prouve pas l’absence d’activité.
 
 Sources AJCDI :
+- [Logo publié sur le blog de l’AJCDI](https://ajcdi.blogspot.com/p/qui-sommes-nous.html)
 - [Historique et portefeuille d’expériences](https://ajcdi.blogspot.com/p/qui-sommes-nous.html)
 - [Publication sur les activités en Ituri (20 janvier 2018)](https://ajcdi.blogspot.com/2018/01/blog-post.html)
 - [Adresses publiées par l’AJCDI](https://ajcdi.blogspot.com/p/nos-adresses.html)
+
+La page « À propos » reprend la vision telle qu’elle est formulée par l’AJCDI et met en contexte les priorités publiques du Programme d’Actions du Gouvernement 2024–2028. Cela ne signifie ni affiliation ni soutien officiel.
+[Source gouvernementale : Programme d’Actions du Gouvernement, Primature de la RDC](https://www.primature.gouv.cd/gouvernement/programme-actions-gouvernement/).
 
 ## Démarrage avec XAMPP
 
@@ -59,9 +65,15 @@ setx AJCDI_GMAIL_APP_PASSWORD "mot-de-passe-dapplication"
 
 Redémarrez Apache après avoir changé les variables. `mail-config.php` est ignoré par Git et ne doit pas être publié.
 
-Le compte `malolochristvie028@gmail.com` est préconfiguré comme expéditeur et destinataire des notifications de candidatures et des codes de connexion. Il ne reste qu’à définir `AJCDI_GMAIL_APP_PASSWORD` avec un mot de passe d’application Gmail. Sur Railway, ajoutez cette variable dans les variables privées du service PHP; ne la partagez pas dans le chat et ne la poussez pas sur GitHub. Le compte Gmail doit avoir la validation en deux étapes activée.
+Le compte `malolochristvie028@gmail.com` est préconfiguré comme destinataire des notifications de contact et d’inscription, ainsi que des codes de connexion. Configurez `AJCDI_GMAIL_USERNAME=malolochristvie028@gmail.com`, `AJCDI_GMAIL_APP_PASSWORD` avec un mot de passe d’application Gmail, et `AJCDI_NOTIFICATION_RECIPIENT=malolochristvie028@gmail.com` dans les variables privées du service PHP. Le compte Gmail doit avoir la validation en deux étapes activée. Ne partagez jamais le mot de passe d’application dans le chat et ne le poussez pas sur GitHub.
 
 MTN ou Vodacom permettent uniquement la connexion Internet. Ils ne sont pas utilisés pour envoyer le code Gmail. Pour envoyer par SMS MTN/Vodacom, il faut ensuite un abonnement API officiel de l’opérateur.
+
+Les échecs de connexion répétés déclenchent une notification défensive à partir de cinq tentatives depuis la même adresse IP en dix minutes, au maximum une fois par adresse IP toutes les trente minutes. La notification est envoyée à `AJCDI_SECURITY_ALERT_RECIPIENT` (par défaut `malolochristvie028@gmail.com`), n’affirme pas qu’un compte a été compromis et ne bloque pas, à elle seule, une attaque. Les anciennes tentatives sont supprimées après 30 jours.
+
+Pour l’activer sur Railway, ajoutez la migration `security-alerts-migration.sql` à la base MySQL et configurez dans les variables privées du service PHP `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD`, `AJCDI_SECURITY_ALERT_RECIPIENT=malolochristvie028@gmail.com` ainsi que `AJCDI_SMTP_HOST=smtp.gmail.com` et `AJCDI_SMTP_PORT=587`. Redéployez ensuite le service. Ne mettez jamais le mot de passe d’application dans GitHub ou dans cette conversation.
+
+Les administrateurs peuvent ouvrir `accounts-admin.php` depuis le tableau de bord pour suspendre ou réactiver les comptes de la base. La suspension invalide l’accès à la prochaine requête protégée. Les mots de passe ne sont jamais affichés ni transmis à l’administrateur; les notifications d’inscription ne contiennent pas le mot de passe. Le compte administrateur défini par les variables d’environnement reste séparé des comptes de la base.
 
 ## Publication sur GitHub
 
@@ -81,6 +93,19 @@ En local, XAMPP continue d'utiliser par défaut `127.0.0.1`, l'utilisateur `root
 
 GitHub Pages peut uniquement publier la partie statique (HTML/CSS/JavaScript); elle ne remplacera pas l'application PHP complète.
 
+La page d’accueil et la présentation statique [about.html](about.html) disposent de métadonnées de partage et d’URL canoniques. `robots.txt` et `sitemap.xml` signalent ces pages statiques à l’exploration; ils ne garantissent pas l’indexation ni une position donnée dans Google. Pour accélérer la découverte, le propriétaire du site peut ajouter l’URL GitHub Pages dans Google Search Console et y soumettre le sitemap. Les itinéraires PHP ne sont pas inclus, car GitHub Pages ne les exécute pas.
+
+### Déploiement Netlify avec backend Railway
+
+Netlify publie ici uniquement les pages et ressources statiques, sans exposer les fichiers PHP du dépôt. Le portail PHP/MySQL reste sur Railway; les pages PHP publiques et privées sont transmises par proxy depuis Netlify vers le service Railway.
+
+1. Connectez ce dépôt GitHub à Netlify et utilisez la configuration de `netlify.toml`.
+2. Dans les variables d’environnement de build Netlify, définissez `AJCDI_RAILWAY_URL=https://ajcdi-web-production.up.railway.app` (origine HTTPS du service PHP Railway, sans chemin).
+3. Dans les variables privées Railway du service PHP, configurez MySQL, l’administrateur et Gmail. Pour les notifications de contact et d’inscription, utilisez `AJCDI_GMAIL_USERNAME=malolochristvie028@gmail.com`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_NOTIFICATION_RECIPIENT=malolochristvie028@gmail.com`. Les secrets SMTP restent uniquement sur Railway.
+4. Déployez et testez depuis le domaine Netlify les pages de contact, d’inscription et de connexion. Les envois utilisent le backend Railway et les e-mails de contact et d’inscription arrivent dans la boîte configurée.
+
+Le script de build publie une liste de fichiers statiques et crée des règles de proxy pour les pages PHP nécessaires; il échoue si `AJCDI_RAILWAY_URL` manque ou n’est pas une origine HTTPS valide. Le déploiement nécessite que le service Railway soit déjà en ligne et que sa base MySQL soit configurée.
+
 ### Déploiement Railway
 
 Le dépôt contient un `Dockerfile` pour déployer l'application PHP sur Railway. Dans Railway, créez un projet depuis le dépôt GitHub, ajoutez un service MySQL, puis reliez les variables du service MySQL aux variables de l'application:
@@ -93,9 +118,9 @@ AJCDI_DB_USER=${{MySQL.MYSQLUSER}}
 AJCDI_DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
 ```
 
-Remplacez `MySQL` dans les références par le nom exact du service de base de données. Importez ensuite `database.sql` dans la base fournie par Railway; le fichier crée les tables dans la base sélectionnée, sans imposer un nom de base. Configurez également `AJCDI_ADMIN_EMAIL` et `AJCDI_ADMIN_PASSWORD` comme variables privées du service PHP. Pour l'envoi des codes de connexion, définissez aussi `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_GMAIL_RECIPIENT`; ajoutez `AJCDI_SMTP_HOST` et `AJCDI_SMTP_PORT` uniquement si votre fournisseur SMTP n'utilise pas `smtp.gmail.com:587`. Ne mettez pas ces secrets dans GitHub.
+Remplacez `MySQL` dans les références par le nom exact du service de base de données. Importez ensuite `database.sql` dans la base fournie par Railway; le fichier crée les tables dans la base sélectionnée, sans imposer un nom de base. Configurez également `AJCDI_ADMIN_EMAIL` et `AJCDI_ADMIN_PASSWORD` comme variables privées du service PHP. Pour l’envoi des codes de connexion, définissez aussi `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_GMAIL_RECIPIENT`; pour les messages reçus via les formulaires de contact et d’inscription, définissez `AJCDI_NOTIFICATION_RECIPIENT`. Ajoutez `AJCDI_SMTP_HOST` et `AJCDI_SMTP_PORT` uniquement si votre fournisseur SMTP n'utilise pas `smtp.gmail.com:587`. Ne mettez pas ces secrets dans GitHub.
 
-Un déploiement Railway en production est déjà associé au dépôt; son dernier statut public consultable était « success » le 18 décembre 2026. Le domaine public Railway et la configuration de sa base ne sont pas visibles dans les informations du dépôt: vérifiez-les dans le compte Railway avant de partager l’adresse ou de traiter des inscriptions.
+Un déploiement Railway en production est déjà associé au dépôt; son domaine public est `https://ajcdi-web-production.up.railway.app`. Vérifiez l’état du service et la configuration MySQL dans le compte Railway avant de traiter des inscriptions.
 
 D'après la [grille tarifaire Railway](https://railway.com/pricing) consultée le 20 décembre 2026, le forfait Free comprend 5 USD de crédits d’usage par mois; les services dynamiques peuvent se mettre en veille après une période d’inactivité. Les bases de données gérées commencent sur Hobby (5 USD/mois). Vérifiez les conditions et le coût de la base avant toute publication ou mise à niveau.
 

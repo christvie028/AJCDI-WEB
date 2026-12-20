@@ -15,6 +15,8 @@ function smtpConfig(): array
         'app_password' => '',
         'from_name' => 'AJCDI',
         'otp_recipient' => 'malolochristvie028@gmail.com',
+        'notification_recipient' => 'malolochristvie028@gmail.com',
+        'security_alert_recipient' => 'malolochristvie028@gmail.com',
     ], $config);
 
     foreach ([
@@ -24,6 +26,8 @@ function smtpConfig(): array
         'app_password' => 'AJCDI_GMAIL_APP_PASSWORD',
         'from_name' => 'AJCDI_SMTP_FROM_NAME',
         'otp_recipient' => 'AJCDI_GMAIL_RECIPIENT',
+        'notification_recipient' => 'AJCDI_NOTIFICATION_RECIPIENT',
+        'security_alert_recipient' => 'AJCDI_SECURITY_ALERT_RECIPIENT',
     ] as $key => $environmentVariable) {
         $value = getenv($environmentVariable);
         if ($value !== false) {
@@ -70,10 +74,27 @@ function sendOtpEmail(string $recipient, string $code): void
     $mailer->send();
 }
 
+function sendSecurityAlert(string $recipient, string $ipAddress, int $failureCount): void
+{
+    if ($recipient === '') {
+        throw new RuntimeException('Adresse de notification non configurée.');
+    }
+
+    $mailer = createSmtpMailer(smtpConfig());
+    $mailer->addAddress($recipient);
+    $mailer->Subject = 'Alerte de sécurité AJCDI : échecs de connexion répétés';
+    $mailer->isHTML(true);
+    $safeIpAddress = htmlspecialchars($ipAddress, ENT_QUOTES, 'UTF-8');
+    $safeFailureCount = htmlspecialchars((string) $failureCount, ENT_QUOTES, 'UTF-8');
+    $mailer->Body = '<div style="font-family:Arial,sans-serif"><h2>Échecs de connexion répétés</h2><p>' . $safeFailureCount . ' tentatives de connexion ont échoué depuis l’adresse IP <strong>' . $safeIpAddress . '</strong> en 10 minutes.</p><p>Cette alerte indique des échecs répétés; elle ne confirme pas qu’un compte a été compromis.</p><p>Heure UTC : ' . gmdate('Y-m-d H:i:s') . '</p></div>';
+    $mailer->AltBody = $failureCount . ' tentatives de connexion ont échoué depuis l’adresse IP ' . $ipAddress . ' en 10 minutes. Cette alerte ne confirme pas qu’un compte a été compromis. Heure UTC : ' . gmdate('Y-m-d H:i:s');
+    $mailer->send();
+}
+
 function sendRegistrationNotification(array $registration): void
 {
     $config = smtpConfig();
-    $recipient = $config['otp_recipient'];
+    $recipient = $config['notification_recipient'];
     if ($recipient === '') {
         throw new RuntimeException('Adresse de notification non configurée.');
     }
@@ -102,6 +123,40 @@ function sendRegistrationNotification(array $registration): void
 
     $mailer->isHTML(true);
     $mailer->Body = '<div style="font-family:Arial,sans-serif"><h2>Nouvelle candidature AJCDI</h2><table cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse">' . $rows . '</table></div>';
+    $mailer->AltBody = $text;
+    $mailer->send();
+}
+
+function sendContactNotification(array $contact): void
+{
+    $config = smtpConfig();
+    $recipient = $config['notification_recipient'];
+    if ($recipient === '') {
+        throw new RuntimeException('Adresse de notification non configurée.');
+    }
+
+    $mailer = createSmtpMailer($config);
+    $mailer->addAddress($recipient);
+    $mailer->addReplyTo($contact['email'], $contact['name']);
+    $mailer->Subject = 'Nouveau message via le site AJCDI';
+
+    $labels = [
+        'name' => 'Nom',
+        'email' => 'Adresse e-mail',
+        'subject' => 'Sujet',
+        'message' => 'Message',
+    ];
+    $rows = '';
+    $text = "Nouveau message via le site AJCDI\n\n";
+
+    foreach ($labels as $key => $label) {
+        $value = (string) ($contact[$key] ?? '');
+        $rows .= '<tr><th align="left">' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</th><td>' . nl2br(htmlspecialchars($value, ENT_QUOTES, 'UTF-8')) . '</td></tr>';
+        $text .= $label . ': ' . $value . "\n";
+    }
+
+    $mailer->isHTML(true);
+    $mailer->Body = '<div style="font-family:Arial,sans-serif"><h2>Nouveau message via le site AJCDI</h2><table cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse">' . $rows . '</table></div>';
     $mailer->AltBody = $text;
     $mailer->send();
 }
