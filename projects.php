@@ -1,6 +1,7 @@
 <?php require_once 'public-layout.php'; publicHeader('Projets','projects.php'); publicHero('Nos initiatives','Des actions utiles, présentées clairement'); ?>
 <section class="page-section"><div class="container">
-    <div class="notice"><strong>Références historiques publiées par l’AJCDI</strong><p>Les exemples ci-dessous proviennent du portefeuille public de l’organisation. Ils décrivent des missions datées et ne signifient pas que les projets sont encore en cours; les résultats finaux ne sont pas détaillés dans la source.</p></div>
+    <div class="notice"><strong>Réalisations publiées</strong><p>Parcourez les actions présentées par période et domaine d’intervention. Les projets en cours font l’objet d’une mise à jour distincte.</p></div>
+    <p><a class="button" href="projects.html">Consulter la chronologie complète (2007–2026)</a></p>
     <div class="partner-list">
         <article class="partner-card"><strong>Travaux HIMO en milieu rural — Ituri</strong><p>Octobre 2017 · Bassins d’Amee, Zaa et Gwoknyeri, territoire de Mahagi.</p><p>L’AJCDI décrit une mission d’appui à la gestion de sous-projets de réhabilitation et d’entretien de pistes rurales avec le Fonds Social de la RDC et la DVDA/Ituri.</p><p><a href="https://ajcdi.blogspot.com/2018/01/blog-post.html" target="_blank" rel="noopener noreferrer">Voir la publication AJCDI du 20 janvier 2018 →</a></p></article>
         <article class="partner-card"><strong>Filières agricoles — Haut-Uélé</strong><p>Juin 2017 · Bassins de Ndedu et Ngilima, corridor Dungu–Faradje.</p><p>Le portefeuille AJCDI répertorie des activités d’appui aux filières agricoles pour ces bassins, sous référence FSRDC/STEP.</p><p><a href="https://ajcdi.blogspot.com/p/qui-sommes-nous.html" target="_blank" rel="noopener noreferrer">Voir la source AJCDI →</a></p></article>
@@ -8,7 +9,7 @@
         <article class="partner-card"><strong>École primaire MAELE — Kisangani</strong><p>2012 · Travaux de construction et d’équipement de l’école primaire MAELE à Kisangani, sous convention FSRDC–PASU no 012/FSRDC PO/IDB/FA/12.</p><p><a href="https://ajcdi.blogspot.com/p/qui-sommes-nous.html" target="_blank" rel="noopener noreferrer">Voir la source AJCDI →</a></p></article>
         <article class="partner-card"><strong>Sources d’eau de Kilanga — Kisangani</strong><p>2009 · Aménagement et captage de sources d’eau dans le quartier Kilanga, à Kisangani, sous convention FSRDC–PASU no 012/FSRDC.PO/IDB/PASU.</p><p><a href="https://ajcdi.blogspot.com/p/qui-sommes-nous.html" target="_blank" rel="noopener noreferrer">Voir la source AJCDI →</a></p></article>
     </div>
-    <p class="section-intro">Ces informations sont issues d’une publication de l’AJCDI; elles ne constituent pas une confirmation indépendante des contrats ou des résultats. <a href="https://ajcdi.blogspot.com/p/qui-sommes-nous.html" target="_blank" rel="noopener noreferrer">Consulter le portefeuille d’expériences original</a>.</p>
+    <p class="section-intro">Référence documentaire : <a href="https://ajcdi.blogspot.com/p/qui-sommes-nous.html" target="_blank" rel="noopener noreferrer">portefeuille institutionnel de l’AJCDI →</a></p>
     <div class="section-grid project-information"><div><h2>Vous souhaitez collaborer&nbsp;?</h2><p>Les organisations et personnes intéressées peuvent contacter l’AJCDI pour proposer un échange ou une initiative.</p></div><div><a class="button" href="contact.php">Contacter l’AJCDI</a></div></div>
 </div></section>
 <?php publicFooter(); ?>

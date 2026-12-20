@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://christvie028.github.io/AJCDI-WEB/sitemap.xml

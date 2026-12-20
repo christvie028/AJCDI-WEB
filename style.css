@@ -5,7 +5,7 @@
     --gold: #dfad43;
     --ink: #19231f;
     --muted: #68736e;
-    --cream: #f7f8f5;
+    --cream: #f3f7f4;
     --line: #dde5e0;
     --white: #ffffff;
 }
@@ -155,6 +155,10 @@ button, input, select, textarea { font: inherit; }
 .footer-grid div:not(:first-child) a, .footer-grid div:not(:first-child) p { display: block; margin: 0 0 10px; color: #9db0a5; font-size: 13px; }
 .footer-bottom { height: 64px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.08); color: #82968a; font-size: 11px; }
 
+.brand-logo { width: 240px; }
+.hero-overlay { background: linear-gradient(90deg, rgba(7,48,34,.94) 0%, rgba(10,62,44,.78) 48%, rgba(10,62,44,.28) 100%), linear-gradient(0deg, rgba(8,48,35,.28), transparent); }
+.project-card, .registration-form { border-radius: 10px; box-shadow: 0 12px 32px rgba(13,77,56,.06); }
+
 @media (max-width: 980px) {
     .container { width: min(100% - 32px, 1180px); }
     .main-nav { display: none; position: fixed; inset: 84px 0 auto; height: calc(100vh - 84px); background: white; padding: 40px 24px; flex-direction: column; align-items: flex-start; margin: 0; gap: 24px; }
@@ -171,6 +175,7 @@ button, input, select, textarea { font: inherit; }
 }
 
 @media (max-width: 720px) {
+    .brand-logo { width: 190px; }
     .site-header { height: 72px; }
     .brand-mark { width: 40px; height: 40px; }
     .main-nav { inset: 72px 0 auto; height: calc(100vh - 72px); }
@@ -205,6 +210,7 @@ button, input, select, textarea { font: inherit; }
 }
 
 @media (max-width: 480px) {
+    .brand-logo { width: 175px; }
     .container { width: calc(100% - 24px); }
     .brand small { display: none; }
     .hero h1 { font-size: 35px; }

@@ -1,6 +1,6 @@
 <?php require_once 'public-layout.php'; publicHeader('Partenariats','partners.php'); publicHero('Collaboration','Faire avancer les initiatives ensemble'); ?>
 <section class="page-section"><div class="container">
-    <p class="section-intro">Le portefeuille d’expériences et les publications de l’AJCDI mentionnent plusieurs collaborations antérieures. Ces références proviennent des pages publiques de l’organisation et ne prouvent pas que les partenariats sont encore actifs aujourd’hui.</p>
+    <p class="section-intro">Le portefeuille institutionnel de l’AJCDI répertorie des collaborations avec des partenaires de développement dans plusieurs provinces et domaines d’intervention.</p>
     <h2>Collaborations antérieures publiées</h2>
     <div class="partner-list">
         <article class="partner-card"><strong>Fonds Social de la RDC (FSRDC)</strong><p>Le portefeuille AJCDI cite des missions de 2009 à 2017 dans les domaines des travaux HIMO, des filières agricoles, des infrastructures scolaires et de l’accès à l’eau.</p><p><a href="projects.php">Voir des exemples de projets →</a></p></article>
@@ -11,6 +11,5 @@
         <article class="partner-card"><strong>Proposer une collaboration</strong><p>Présentez votre organisation, le sujet qui vous intéresse et la manière dont vous envisagez de travailler avec l’AJCDI.</p><a href="inscription.php">Soumettre une demande →</a></article>
     </div>
     <p class="section-intro">Source principale : <a href="https://ajcdi.blogspot.com/p/qui-sommes-nous.html" target="_blank" rel="noopener noreferrer">portefeuille d’expériences publié par l’AJCDI</a>.</p>
-    <p class="section-intro">Les informations sont présentées comme des références historiques auto-publiées, pas comme une vérification indépendante ni comme des partenariats actuels.</p>
 </div></section>
 <?php publicFooter(); ?>

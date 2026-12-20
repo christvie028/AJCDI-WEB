@@ -1,6 +1,11 @@
 (() => {
     const toggle = document.querySelector('.public-menu-toggle');
     const menu = document.getElementById('public-menu');
+    const year = document.getElementById('year');
+
+    if (year) {
+        year.textContent = String(new Date().getFullYear());
+    }
 
     if (!toggle || !menu) {
         return;
