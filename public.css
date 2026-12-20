@@ -25,3 +25,13 @@ body{background:#f7faf8}
 @media(max-width:520px){.brand-logo{width:170px}.public-footer .brand-logo{width:200px}.page-hero{min-height:250px}.page-hero h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.partner-card,.timeline-card{transition:none}.partner-card:hover,.timeline-card:hover{transform:none}}
 @media print{body{background:#fff}.partner-card,.timeline-card{box-shadow:none}.partner-card:hover,.timeline-card:hover{transform:none}}
+.domain-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.domain-cards-grid .domain-card{--domain-accent:#176b4d;--domain-tint:#edf5f1;border-top:4px solid var(--domain-accent);background:var(--domain-tint);transition:transform .2s ease,box-shadow .2s ease}
+.domain-cards-grid .domain-training{--domain-accent:#40558f;--domain-tint:#eef1fa}
+.domain-cards-grid .domain-social{--domain-accent:#a44f18;--domain-tint:#fbf1e9}
+.domain-cards-grid .domain-infrastructure{--domain-accent:#315d75;--domain-tint:#edf3f7}
+.domain-cards-grid .domain-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(25,35,31,.08)}
+.domain-cards-grid .card-tag{background:var(--domain-accent);color:#fff}
+@media(max-width:520px){.domain-cards-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.domain-cards-grid .domain-card{transition:none}.domain-cards-grid .domain-card:hover{transform:none}}
+@media print{.domain-cards-grid .domain-card{break-inside:avoid;box-shadow:none}.domain-cards-grid .card-tag{background:transparent;color:#000}}

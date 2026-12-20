@@ -81,17 +81,20 @@ button, input, select, textarea { font: inherit; }
 .section-heading h2 { margin-bottom: 0; }
 .section-heading > p { max-width: 430px; margin: 0 0 5px; color: var(--muted); line-height: 1.7; }
 .domain-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: white; }
-.domain-card { min-height: 330px; padding: 28px 24px 24px; border-right: 1px solid var(--line); position: relative; transition: .25s; }
-.domain-card:last-child { border: 0; }
-.domain-card.featured { background: var(--green); color: white; transform: translateY(-12px); box-shadow: 0 18px 40px rgba(13,77,56,.15); }
-.domain-number { position: absolute; top: 24px; right: 22px; color: #aebbb5; font-size: 11px; }
+.domain-card { --domain-accent: var(--green); --domain-tint: #edf5f1; min-height: 330px; padding: 28px 24px 24px; border-top: 4px solid var(--domain-accent); border-right: 1px solid var(--line); position: relative; background: var(--domain-tint); transition: .25s; }
+.domain-training { --domain-accent: #40558f; --domain-tint: #eef1fa; }
+.domain-social { --domain-accent: #a44f18; --domain-tint: #fbf1e9; }
+.domain-infrastructure { --domain-accent: #315d75; --domain-tint: #edf3f7; }
+.domain-card:last-child { border-right: 0; }
+.domain-card.featured { background: var(--domain-accent); color: white; transform: translateY(-12px); box-shadow: 0 18px 40px rgba(13,77,56,.15); }
+.domain-number { position: absolute; top: 24px; right: 22px; color: var(--domain-accent); font-size: 11px; font-weight: 800; }
 .featured .domain-number { color: #c6dacf; }
-.domain-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 42px; border: 1px solid var(--line); border-radius: 50%; color: var(--green); font-size: 21px; }
+.domain-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 42px; border: 1px solid rgba(25,35,31,.1); border-radius: 50%; background: white; color: var(--domain-accent); font-size: 21px; }
 .featured .domain-icon { border-color: rgba(255,255,255,.35); color: white; }
 .domain-card h3 { min-height: 50px; margin: 0 0 12px; font-family: "Manrope", sans-serif; font-size: 18px; }
 .domain-card p { min-height: 67px; margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .featured p { color: #cce0d5; }
-.domain-card a { color: var(--green); font-size: 13px; font-weight: 800; }
+.domain-card a { color: var(--domain-accent); font-size: 13px; font-weight: 800; }
 .featured a { color: white; }
 
 .project-grid { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 18px; }
