@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $sent = true;
         } catch (Throwable $mailException) {
             error_log('AJCDI contact email failed: ' . $mailException->getMessage());
-            $error = 'Votre message n’a pas pu être envoyé. Veuillez réessayer plus tard ou nous écrire directement par e-mail.';
+            $error = 'Le formulaire est momentanément indisponible côté serveur. L’administration doit vérifier la configuration Gmail SMTP avant de réessayer.';
         }
     }
 }
