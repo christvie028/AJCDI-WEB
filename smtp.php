@@ -15,8 +15,8 @@ function smtpConfig(): array
         'app_password' => '',
         'from_name' => 'AJCDI',
         'otp_recipient' => 'malolochristvie028@gmail.com',
-        'notification_recipient' => 'malolochristvie028@gmail.com',
-        'security_alert_recipient' => 'malolochristvie028@gmail.com',
+        'notification_recipient' => 'ajcdi2020@gmail.com',
+        'security_alert_recipient' => 'ajcdi2020@gmail.com',
     ], $config);
 
     foreach ([
@@ -58,6 +58,28 @@ function createSmtpMailer(array $config): PHPMailer
     return $mailer;
 }
 
+function smtpNotificationRecipients(array $config): array
+{
+    $configured = $config['notification_recipients'] ?? [
+        'ajcdi2020@gmail.com',
+        'malolochristvie028@gmail.com',
+    ];
+
+    if (is_string($configured)) {
+        $configured = preg_split('/[,;]+/', $configured) ?: [];
+    }
+
+    $recipients = [];
+    foreach ($configured as $recipient) {
+        $recipient = trim((string) $recipient);
+        if ($recipient !== '' && filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+            $recipients[strtolower($recipient)] = $recipient;
+        }
+    }
+
+    return array_values($recipients);
+}
+
 function sendOtpEmail(string $recipient, string $code): void
 {
     if ($recipient === '') {
@@ -94,13 +116,15 @@ function sendSecurityAlert(string $recipient, string $ipAddress, int $failureCou
 function sendRegistrationNotification(array $registration): void
 {
     $config = smtpConfig();
-    $recipient = $config['notification_recipient'];
-    if ($recipient === '') {
-        throw new RuntimeException('Adresse de notification non configurée.');
+    $recipients = smtpNotificationRecipients($config);
+    if (!$recipients) {
+        throw new RuntimeException('Aucune adresse de notification configurée.');
     }
 
     $mailer = createSmtpMailer($config);
-    $mailer->addAddress($recipient);
+    foreach ($recipients as $recipient) {
+        $mailer->addAddress($recipient);
+    }
     $mailer->Subject = 'Nouvelle candidature AJCDI - ' . $registration['reference'];
 
     $labels = [
@@ -130,13 +154,15 @@ function sendRegistrationNotification(array $registration): void
 function sendContactNotification(array $contact): void
 {
     $config = smtpConfig();
-    $recipient = $config['notification_recipient'];
-    if ($recipient === '') {
-        throw new RuntimeException('Adresse de notification non configurée.');
+    $recipients = smtpNotificationRecipients($config);
+    if (!$recipients) {
+        throw new RuntimeException('Aucune adresse de notification configurée.');
     }
 
     $mailer = createSmtpMailer($config);
-    $mailer->addAddress($recipient);
+    foreach ($recipients as $recipient) {
+        $mailer->addAddress($recipient);
+    }
     $mailer->addReplyTo($contact['email'], $contact['name']);
     $mailer->Subject = 'Nouveau message via le site AJCDI';
 

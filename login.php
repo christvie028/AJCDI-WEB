@@ -2,8 +2,18 @@
 require_once 'auth.php';
 require_once 'smtp.php';
 require_once 'db.php';
+require_once 'security-notifications.php';
 
 $error = $_GET['error'] ?? '';
+
+function logFailedLoginAttempt(): void
+{
+    try {
+        recordFailedLoginAttempt($_SERVER['REMOTE_ADDR'] ?? '');
+    } catch (mysqli_sql_exception $exception) {
+        error_log('AJCDI security notification storage failed: ' . $exception->getMessage());
+    }
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') === 'otp') {
     $submittedCode = preg_replace('/[^0-9]/', '', $_POST['otp'] ?? '');
@@ -12,8 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') === 'otp') {
         $error = 'Le code a expiré. Recommencez la connexion.';
         unset($_SESSION['otp'], $_SESSION['pending_user']);
     } elseif (!hash_equals($_SESSION['otp']['hash'], hash('sha256', $submittedCode))) {
+        logFailedLoginAttempt();
         $error = 'Code de vérification incorrect.';
     } else {
+        session_regenerate_id(true);
         $_SESSION['user'] = $_SESSION['pending_user'];
         unset($_SESSION['otp'], $_SESSION['pending_user']);
         header('Location: dashboard.php');
@@ -26,14 +38,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') !== 'otp') {
     $password = $_POST['password'] ?? '';
 
     $persistentUser = null;
-    $persistentAccount = db()->prepare('SELECT full_name, email, password_hash, role, is_active FROM accounts WHERE email = ? LIMIT 1');
+    $persistentAccount = db()->prepare('SELECT id, full_name, email, password_hash, role, is_active FROM accounts WHERE email = ? LIMIT 1');
     $persistentAccount->bind_param('s', $email);
     $persistentAccount->execute();
     $persistentResult = $persistentAccount->get_result();
     $persistentUser = $persistentResult->fetch_assoc();
 
     if ($persistentUser && (int) $persistentUser['is_active'] === 1 && password_verify($password, $persistentUser['password_hash'])) {
+        session_regenerate_id(true);
         $_SESSION['user'] = [
+            'account_id' => (int) $persistentUser['id'],
             'email' => $persistentUser['email'],
             'name' => $persistentUser['full_name'],
             'role' => $persistentUser['role'],
@@ -52,6 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') !== 'otp') {
 
         try {
             if ($username === '' || $appPassword === '' || $recipient === '') {
+                session_regenerate_id(true);
                 $_SESSION['user'] = [
                     'email' => $email,
                     'name' => $configuredUsers[$email]['name'],
@@ -74,6 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') !== 'otp') {
             $error = 'L’e-mail n’a pas pu être envoyé. Vérifiez la configuration Gmail.';
         }
     } else {
+        logFailedLoginAttempt();
         $error = 'Identifiant ou mot de passe incorrect.';
     }
 }
@@ -93,7 +109,7 @@ $otpRequested = isset($_SESSION['otp']) && time() <= ($_SESSION['otp']['expires'
     <label class="language-switcher auth-language-control"><span class="sr-only">Choisir la langue / Choose language / Chagua lugha</span><select data-language-selector aria-label="Choisir la langue / Choose language / Chagua lugha"><option value="fr">Français</option><option value="en">English</option><option value="sw">Kiswahili</option></select></label>
     <main class="auth-page university-login">
         <section class="auth-visual university-side">
-            <a class="auth-brand" href="index.php"><img src="assets-ajcdi-logo.svg" alt="AJCDI - Développer ensemble"></a>
+            <a class="auth-brand" href="index.php"><img src="assets-ajcdi-logo.jpg" alt="Logo de l’Association des Jeunes Congolais pour le Développement Intégral"></a>
             <div class="login-visual-copy">
                 <p>Plateforme institutionnelle</p>
                 <h1>Accès sécurisé à l’organisation.</h1>
@@ -103,7 +119,7 @@ $otpRequested = isset($_SESSION['otp']) && time() <= ($_SESSION['otp']['expires'
         <section class="auth-panel">
             <form class="login-card" method="post">
                 <a class="login-logo" href="index.php" aria-label="Accueil AJCDI">
-                    <img src="assets-ajcdi-logo.svg" alt="AJCDI - Développer ensemble">
+                    <img src="assets-ajcdi-logo.jpg" alt="Logo de l’Association des Jeunes Congolais pour le Développement Intégral">
                 </a>
                 <?php if ($otpRequested): ?>
                     <h2>Code de vérification</h2>

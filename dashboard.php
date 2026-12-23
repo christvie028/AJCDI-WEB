@@ -14,6 +14,7 @@ $error = $_GET['error'] ?? '';
         <nav class="admin-nav">
             <a class="active" href="dashboard.php"><span class="nav-icon">▦</span><span>Tableau de bord</span></a>
             <a href="registrations.php"><span class="nav-icon">✓</span><span>Candidatures</span></a>
+            <?php if ($user['role'] === 'admin'): ?><a href="accounts-admin.php"><span class="nav-icon">♙</span><span>Comptes</span></a><?php endif; ?>
             <a href="staff.php"><span class="nav-icon">◎</span><span>Personnel</span></a>
             <a href="projects-admin.php"><span class="nav-icon">◇</span><span>Projets</span></a>
             <?php if ($user['role'] === 'admin'): ?><a href="documents.php"><span class="nav-icon">▤</span><span>Documents</span></a><?php endif; ?>
