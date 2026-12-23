@@ -65,13 +65,13 @@ setx AJCDI_GMAIL_APP_PASSWORD "mot-de-passe-dapplication"
 
 Redémarrez Apache après avoir changé les variables. `mail-config.php` est ignoré par Git et ne doit pas être publié.
 
-Les notifications de contact et d’inscription sont envoyées aux deux adresses `ajcdi2020@gmail.com` et `malolochristvie028@gmail.com`. Configurez `AJCDI_GMAIL_USERNAME` avec le compte Gmail qui enverra les messages et `AJCDI_GMAIL_APP_PASSWORD` avec un mot de passe d’application Gmail. Le compte Gmail doit avoir la validation en deux étapes activée. Ne partagez jamais le mot de passe d’application dans le chat et ne le poussez pas sur GitHub.
+Les notifications de contact et d’inscription sont envoyées uniquement à `malolochristvie028@gmail.com`. Configurez `AJCDI_GMAIL_USERNAME=malolochristvie028@gmail.com` et `AJCDI_GMAIL_APP_PASSWORD` avec un mot de passe d’application Gmail. Le compte Gmail doit avoir la validation en deux étapes activée. Ne partagez jamais le mot de passe d’application dans le chat et ne le poussez pas sur GitHub.
 
 MTN ou Vodacom permettent uniquement la connexion Internet. Ils ne sont pas utilisés pour envoyer le code Gmail. Pour envoyer par SMS MTN/Vodacom, il faut ensuite un abonnement API officiel de l’opérateur.
 
-Les échecs de connexion répétés déclenchent une notification défensive à partir de cinq tentatives depuis la même adresse IP en dix minutes, au maximum une fois par adresse IP toutes les trente minutes. La notification est envoyée à `AJCDI_SECURITY_ALERT_RECIPIENT` (par défaut `ajcdi2020@gmail.com`), n’affirme pas qu’un compte a été compromis et ne bloque pas, à elle seule, une attaque. Les anciennes tentatives sont supprimées après 30 jours.
+Les échecs de connexion répétés déclenchent une notification défensive à partir de cinq tentatives depuis la même adresse IP en dix minutes, au maximum une fois par adresse IP toutes les trente minutes. La notification est envoyée à `AJCDI_SECURITY_ALERT_RECIPIENT` (par défaut `malolochristvie028@gmail.com`), n’affirme pas qu’un compte a été compromis et ne bloque pas, à elle seule, une attaque. Les anciennes tentatives sont supprimées après 30 jours.
 
-Pour l’activer sur Railway, ajoutez la migration `security-alerts-migration.sql` à la base MySQL et configurez dans les variables privées du service PHP `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD`, `AJCDI_SECURITY_ALERT_RECIPIENT=ajcdi2020@gmail.com` ainsi que `AJCDI_SMTP_HOST=smtp.gmail.com` et `AJCDI_SMTP_PORT=587`. Redéployez ensuite le service. Ne mettez jamais le mot de passe d’application dans GitHub ou dans cette conversation.
+Pour l’activer sur Railway, ajoutez la migration `security-alerts-migration.sql` à la base MySQL et configurez dans les variables privées du service PHP `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD`, `AJCDI_SECURITY_ALERT_RECIPIENT=malolochristvie028@gmail.com` ainsi que `AJCDI_SMTP_HOST=smtp.gmail.com` et `AJCDI_SMTP_PORT=587`. Redéployez ensuite le service. Ne mettez jamais le mot de passe d’application dans GitHub ou dans cette conversation.
 
 Les administrateurs peuvent ouvrir `accounts-admin.php` depuis le tableau de bord pour suspendre ou réactiver les comptes de la base. La suspension invalide l’accès à la prochaine requête protégée. Les mots de passe ne sont jamais affichés ni transmis à l’administrateur; les notifications d’inscription ne contiennent pas le mot de passe. Le compte administrateur défini par les variables d’environnement reste séparé des comptes de la base.
 
@@ -101,7 +101,7 @@ Netlify publie ici uniquement les pages et ressources statiques, sans exposer le
 
 1. Connectez ce dépôt GitHub à Netlify et utilisez la configuration de `netlify.toml`.
 2. Dans les variables d’environnement de build Netlify, définissez `AJCDI_RAILWAY_URL=https://ajcdi-web-production.up.railway.app` (origine HTTPS du service PHP Railway, sans chemin).
-3. Dans les variables privées Railway du service PHP, configurez MySQL, l’administrateur et Gmail. Pour les notifications de contact et d’inscription, utilisez `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_NOTIFICATION_RECIPIENT=ajcdi2020@gmail.com`. Les secrets SMTP restent uniquement sur Railway.
+3. Dans les variables privées Railway du service PHP, configurez MySQL, l’administrateur et Gmail. Pour les notifications de contact et d’inscription, utilisez `AJCDI_GMAIL_USERNAME=malolochristvie028@gmail.com`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_NOTIFICATION_RECIPIENT=malolochristvie028@gmail.com`. Les secrets SMTP restent uniquement sur Railway.
 4. Déployez et testez depuis le domaine Netlify les pages de contact, d’inscription et de connexion. Les envois utilisent le backend Railway et les e-mails de contact et d’inscription arrivent dans la boîte configurée.
 
 Le script de build publie une liste de fichiers statiques et crée des règles de proxy pour les pages PHP nécessaires; il échoue si `AJCDI_RAILWAY_URL` manque ou n’est pas une origine HTTPS valide. Le déploiement nécessite que le service Railway soit déjà en ligne et que sa base MySQL soit configurée.

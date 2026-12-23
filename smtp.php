@@ -15,8 +15,8 @@ function smtpConfig(): array
         'app_password' => '',
         'from_name' => 'AJCDI',
         'otp_recipient' => 'malolochristvie028@gmail.com',
-        'notification_recipient' => 'ajcdi2020@gmail.com',
-        'security_alert_recipient' => 'ajcdi2020@gmail.com',
+        'notification_recipient' => 'malolochristvie028@gmail.com',
+        'security_alert_recipient' => 'malolochristvie028@gmail.com',
     ], $config);
 
     foreach ([
@@ -61,7 +61,6 @@ function createSmtpMailer(array $config): PHPMailer
 function smtpNotificationRecipients(array $config): array
 {
     $configured = $config['notification_recipients'] ?? [
-        'ajcdi2020@gmail.com',
         'malolochristvie028@gmail.com',
     ];
 
