@@ -47,13 +47,14 @@
                 </p>
             </div>
 
-            <form class="public-form" name="contact-ajcdi" method="POST" action="/contact-netlify.html" data-netlify="true" netlify-honeypot="bot-field">
+            <form class="public-form" name="contact-ajcdi" method="POST" action="/contact-netlify.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
                 <input type="hidden" name="form-name" value="contact-ajcdi">
                 <p class="visually-hidden"><label>Ne pas remplir : <input name="bot-field"></label></p>
                 <label>Nom complet<input name="name" maxlength="100" required></label>
                 <label>Adresse e-mail<input type="email" name="email" maxlength="254" required></label>
                 <label>Sujet<input name="subject" maxlength="200" required></label>
                 <label>Message<textarea name="message" maxlength="10000" required></textarea></label>
+                <label>CV ou document de collaboration (PDF, DOC, DOCX)<input type="file" name="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
                 <button type="submit">Envoyer le message</button>
                 <p>Les demandes envoyées par ce formulaire sont reçues par l’administration AJCDI.</p>
             </form>
