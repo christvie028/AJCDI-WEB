@@ -100,7 +100,7 @@ La page d’accueil et la présentation statique [about.html](about.html) dispos
 Netlify publie ici uniquement les pages et ressources statiques, sans exposer les fichiers PHP du dépôt. Le portail PHP/MySQL reste sur Railway; les pages PHP publiques et privées sont transmises par proxy depuis Netlify vers le service Railway.
 
 1. Connectez ce dépôt GitHub à Netlify et utilisez la configuration de `netlify.toml`.
-2. Dans les variables d’environnement de build Netlify, définissez `AJCDI_RAILWAY_URL=https://app-b0326f87d4acb701.up.railway.app` (origine HTTPS du service PHP Railway, sans chemin).
+2. Dans les variables d’environnement de build Netlify, définissez `AJCDI_RAILWAY_URL=https://ajcdi-web-production-e9124a0d.up.railway.app` (origine HTTPS du service PHP Railway, sans chemin).
 3. Dans les variables privées Railway du service PHP, configurez MySQL, l’administrateur et Gmail. Pour les notifications de contact et d’inscription, utilisez `AJCDI_GMAIL_USERNAME=malolochristvie028@gmail.com`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_NOTIFICATION_RECIPIENT=malolochristvie028@gmail.com`. Les secrets SMTP restent uniquement sur Railway.
 4. Déployez et testez depuis le domaine Netlify les pages de contact, d’inscription et de connexion. Les envois utilisent le backend Railway et les e-mails de contact et d’inscription arrivent dans la boîte configurée.
 
@@ -120,7 +120,7 @@ AJCDI_DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
 
 Remplacez `MySQL` dans les références par le nom exact du service de base de données. Importez ensuite `database.sql` dans la base fournie par Railway; le fichier crée les tables dans la base sélectionnée, sans imposer un nom de base. Configurez également `AJCDI_ADMIN_EMAIL` et `AJCDI_ADMIN_PASSWORD` comme variables privées du service PHP. Pour l’envoi des codes de connexion, définissez aussi `AJCDI_GMAIL_USERNAME`, `AJCDI_GMAIL_APP_PASSWORD` et `AJCDI_GMAIL_RECIPIENT`; pour les messages reçus via les formulaires de contact et d’inscription, définissez `AJCDI_NOTIFICATION_RECIPIENT`. Ajoutez `AJCDI_SMTP_HOST` et `AJCDI_SMTP_PORT` uniquement si votre fournisseur SMTP n'utilise pas `smtp.gmail.com:587`. Ne mettez pas ces secrets dans GitHub.
 
-Un déploiement Railway en production est déjà associé au dépôt; son domaine public est `https://app-b0326f87d4acb701.up.railway.app`. Vérifiez l’état du service et la configuration MySQL dans le compte Railway avant de traiter des inscriptions.
+Un déploiement Railway en production est déjà associé au dépôt; son domaine public est `https://ajcdi-web-production-e9124a0d.up.railway.app`. Vérifiez l’état du service et la configuration MySQL dans le compte Railway avant de traiter des inscriptions.
 
 D'après la [grille tarifaire Railway](https://railway.com/pricing) consultée le 20 décembre 2026, le forfait Free comprend 5 USD de crédits d’usage par mois; les services dynamiques peuvent se mettre en veille après une période d’inactivité. Les bases de données gérées commencent sur Hobby (5 USD/mois). Vérifiez les conditions et le coût de la base avant toute publication ou mise à niveau.
 
