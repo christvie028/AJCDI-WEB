@@ -7,7 +7,8 @@ return [
     'from_name' => 'AJCDI',
     'otp_recipient' => 'malolochristvie028@gmail.com',
     'notification_recipients' => [
-        'malolochristvie028@gmail.com'
+        'malolochristvie028@gmail.com',
+        'jeanbonimalolo@gmail.com'
     ],
     'security_alert_recipient' => 'malolochristvie028@gmail.com'
 ];

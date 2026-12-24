@@ -62,6 +62,7 @@ function smtpNotificationRecipients(array $config): array
 {
     $configured = $config['notification_recipients'] ?? [
         'malolochristvie028@gmail.com',
+        'jeanbonimalolo@gmail.com',
     ];
 
     if (is_string($configured)) {
