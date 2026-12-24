@@ -3,6 +3,7 @@ function publicHeader(string $title, string $active = ''): void
 {
     $links = [
         'about.php' => 'À propos',
+        'fiche-institutionnelle.html' => 'Fiche institutionnelle',
         'domains.php' => 'Domaines',
         'projects.php' => 'Projets',
         'team.php' => 'Notre approche',
