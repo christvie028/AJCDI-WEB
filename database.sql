@@ -21,6 +21,22 @@ CREATE TABLE IF NOT EXISTS registrations (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS activities (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    author_account_id INT UNSIGNED NULL,
+    title VARCHAR(180) NOT NULL,
+    summary VARCHAR(500) NOT NULL,
+    body TEXT NOT NULL,
+    location VARCHAR(150) NULL,
+    event_date DATE NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'draft',
+    published_at TIMESTAMP NULL DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_activities_status_date (status, event_date),
+    INDEX idx_activities_author (author_account_id)
+);
+
 CREATE TABLE IF NOT EXISTS security_login_attempts (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     ip_address VARCHAR(45) NOT NULL,
