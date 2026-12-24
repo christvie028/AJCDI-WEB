@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contacter l’AJCDI — développement local et communautaire en RDC.">
+    <title>Contact - AJCDI</title>
+    <link rel="stylesheet" href="public.css">
+</head>
+<body>
+<header class="public-header">
+    <div class="container public-nav">
+        <a class="brand" href="index.html"><img class="brand-logo" src="assets-ajcdi-logo.jpg" alt="Logo AJCDI"></a>
+        <nav aria-label="Navigation principale">
+            <a href="about.html">À propos</a>
+            <a href="domains.php">Domaines</a>
+            <a href="projects.html">Projets</a>
+            <a href="team.php">Notre approche</a>
+            <a href="partners.php">Partenaires</a>
+            <a href="contact.php" aria-current="page">Contact</a>
+            <a href="login.php">Espace privé</a>
+        </nav>
+        <a class="button button-small" href="inscription.php">Nous rejoindre</a>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <p>Nous écrire</p>
+            <h1>Échangeons autour de votre demande</h1>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <div class="container section-grid">
+            <div>
+                <h2>Contacter l’AJCDI</h2>
+                <p>Vous souhaitez obtenir une information, rejoindre l’organisation ou proposer un partenariat ? Écrivez-nous en précisant l’objet de votre demande.</p>
+                <h3>Contact de l’organisation — Bunia</h3>
+                <p><strong>Téléphones du bureau</strong><br>
+                    <a href="tel:+243812006372">+243 812 006 372</a> ·
+                    <a href="tel:+243853147040">+243 853 147 040</a>
+                </p>
+                <p><strong>E-mail de réception</strong><br>
+                    <a href="mailto:malolochristvie028@gmail.com">malolochristvie028@gmail.com</a>
+                </p>
+            </div>
+
+            <form class="public-form" name="contact-ajcdi" method="POST" action="/contact-netlify.html" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="contact-ajcdi">
+                <p class="visually-hidden"><label>Ne pas remplir : <input name="bot-field"></label></p>
+                <label>Nom complet<input name="name" maxlength="100" required></label>
+                <label>Adresse e-mail<input type="email" name="email" maxlength="254" required></label>
+                <label>Sujet<input name="subject" maxlength="200" required></label>
+                <label>Message<textarea name="message" maxlength="10000" required></textarea></label>
+                <button type="submit">Envoyer le message</button>
+                <p>Les demandes envoyées par ce formulaire sont reçues par l’administration AJCDI.</p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="public-footer">
+    <div class="container footer-grid">
+        <div><a class="brand" href="index.html"><img class="brand-logo" src="assets-ajcdi-logo.jpg" alt="Logo AJCDI"></a><p>Développement local et communautaire.</p></div>
+        <div><strong>Navigation</strong><a href="about.html">À propos</a><a href="domains.php">Domaines</a><a href="projects.html">Projets</a></div>
+        <div><strong>Accès</strong><a href="inscription.php">Nous rejoindre</a><a href="contact.php">Contact</a><a href="login.php">Portail privé</a></div>
+        <div><strong>Contact AJCDI — Bunia</strong><a href="mailto:malolochristvie028@gmail.com">malolochristvie028@gmail.com</a><a href="tel:+243812006372">+243 812 006 372</a></div>
+    </div>
+    <div class="container footer-bottom">© 2026 AJCDI. Tous droits réservés.</div>
+</footer>
+</body>
+</html>

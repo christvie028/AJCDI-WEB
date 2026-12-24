@@ -9,7 +9,6 @@ const staticExtensions = new Set(['.html', '.css', '.js', '.jpg', '.jpeg', '.png
 const backendPages = [
     'about.php',
     'accounts-admin.php',
-    'contact.php',
     'dashboard.php',
     'documents.php',
     'domains.php',
@@ -57,4 +56,4 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 const redirects = backendPages
     .map(page => `/${page} ${backend.origin}/${page} 200!`)
     .join('\n');
-fs.writeFileSync(path.join(output, '_redirects'), `${redirects}\n`);
+fs.writeFileSync(path.join(output, '_redirects'), `/contact.php /contact-netlify.html 200!\n${redirects}\n`);
